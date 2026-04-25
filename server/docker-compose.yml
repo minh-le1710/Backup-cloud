@@ -1,0 +1,15 @@
+services:
+  backup-receiver:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: android-backup-receiver:latest
+    container_name: android-backup-receiver
+    restart: unless-stopped
+    ports:
+      - "8050:8080"
+    environment:
+      BACKUP_TOKEN: "doi-token-nay"
+      STORAGE_ROOT: "/data/backups"
+    volumes:
+      - ./data:/data/backups
